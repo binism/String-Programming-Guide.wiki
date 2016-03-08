@@ -1,6 +1,6 @@
 # Introduction to String Programming Guide for Cocoa
 # (Cocoa字符串编程指南 简介）
-Cocoa字符串编程指南将介绍如何创建、搜索、拼接和绘制字符串。它还将介绍character set（字符集？）和scanner。character set能从一组字符中找到你需要的字符串，而scanner能够将数字转换成字符串，也能将字符串转换为相应数字。
+Cocoa字符串编程指南将介绍如何创建、搜索、拼接和绘制字符串。它还将介绍character set（字符集）和scanner。character set能从一组字符中找到你需要的字符串，而scanner能够将数字转换成字符串，也能将字符串转换为相应数字。
 
 ## 谁应该阅读这份文档
 如果在编程时需要直接使用string（字符串）、character set（字符集），你应该阅读本文档。
@@ -30,7 +30,7 @@ Cocoa字符串编程指南将介绍如何创建、搜索、拼接和绘制字符
 * [Scanners](https://github.com/binism/String-Programming-Guide/wiki/Scanners)
 介绍了*NSScanner*对象，它能将一个*NSString*的对象的字符解释转换为数字或字符串的值。
 * [String Representations of File Paths](https://github.com/binism/String-Programming-Guide/wiki/String-Representations-of-File-Paths)
-介绍了*NSString*类的可以将字符串当作文件系统路径的方法。
+介绍了*NSString*类中可以将字符串当作文件系统路径的方法。
 * [Drawing Strings](https://github.com/binism/String-Programming-Guide/wiki/Drawing-Strings)
 介绍了在*NSView*对象中，*NSString*类直接绘制字符串的方法。
 
