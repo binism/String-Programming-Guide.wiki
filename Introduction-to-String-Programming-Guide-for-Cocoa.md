@@ -20,10 +20,17 @@ Cocoa字符串编程指南将介绍如何创建、搜索、拼接和绘制字符
 * [Searching, Comparing, and Sorting Strings](https://github.com/binism/String-Programming-Guide/wiki/Searching,-Comparing,-and-Sorting-Strings)介绍了在字符串中查找字符和子串和比较两个字符串的方法。
 * [Words, Paragraphs, and Line Breaks](https://github.com/binism/String-Programming-Guide/wiki/Words,-Paragraphs,-and-Line-Breaks)
 介绍了单词、段落、行的定义方式。？
-* [Characters and Grapheme Clusters]
-
+* [Characters and Grapheme Clusters](https://github.com/binism/String-Programming-Guide/wiki/Characters-and-Grapheme-Clusters)
 介绍了如何把字符串分解为用户实际感知和使用的字符最小单元。
+
 > 注：*NSString*和Unicode string在多数情况下，最小的字符单元不是单独的一个字母，而是包含多个字母的子串。
 
+* [Character Sets ](https://github.com/binism/String-Programming-Guide/wiki/Character-Sets)
+介绍了如何使用character set（字符集）对象和如何使用*NSCharacterSet*的方法去创建标准的或自定义的character set（字符集）。
 
+* [Scanners](https://github.com/binism/String-Programming-Guide/wiki/Scanners)
+介绍了*NSScanner*对象，它能将一个*NSString*的对象的字符解释转换为数字或字符串的值。
+
+* [String Representations of File Paths](https://github.com/binism/String-Programming-Guide/wiki/String-Representations-of-File-Paths)
+介绍了可以将字符串当作文件系统路径的*NSString*方法。
 
