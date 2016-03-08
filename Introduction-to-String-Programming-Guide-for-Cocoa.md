@@ -8,4 +8,4 @@ Cocoa字符串编程指南将介绍如何创建、搜索、拼接和绘制字符
 ## 本文档的组织结构
 此文档包含以下文章：
 * [Strings](https://github.com/binism/String-Programming-Guide/wiki/Strings#strings)介绍了cocoa中string（字符串）对象的特性。
-* [Creating and Converting String Objects](https://github.com/binism/String-Programming-Guide/wiki/Creating-and-Converting-String-Objects)解释了> NSString 类和它的子类>NSMutableString 
+* [Creating and Converting String Objects](https://github.com/binism/String-Programming-Guide/wiki/Creating-and-Converting-String-Objects)解释了类> NSString和它的子类> NSMutableString
