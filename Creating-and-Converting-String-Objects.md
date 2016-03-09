@@ -51,4 +51,27 @@ NSLog(@"Converted: %@ (length %d)", asciiString, [asciiString length]);
 > 注意：*NSString*并非旨在作为字节任意序列的数据储存容器。要了解这个类型，参见[NSData](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSData_Class/index.html#//apple_ref/occ/cl/NSData)
 
 ## 字符串变量
-为了创建一个字符串变量，通常可使用[```stringWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithFormat:)或者[```initWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/initWithFormat:)（对于本地字符，[``` localizedStringWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/localizedStringWithFormat:)）等方法。
+为了创建一个字符串变量，通常可使用[```stringWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithFormat:)或者[```initWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/initWithFormat:)（对于本地字符，[``` localizedStringWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/localizedStringWithFormat:)）等方法。这一系列方法把你提供的值（字符串或其他对象、数字值等）插入到一个模板中，这个模板由格式化的字符串构成。[Formatting String Objects](Formatting String Objects)介绍了这些方法的使用和支持的格式化标识符。
+
+ [```stringByAppendingString:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByAppendingString:)能用已存在的字符串创建新的字符串，
+ [```stringByAppendingFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByAppendingFormat:)可以通过把一个字符串添加到另一个字符串后的方式创建新的字符串。
+```Objective-C
+NSString *hString = @"Hello";
+NSString *hwString = [hString stringByAppendingString:@", world!"];
+```
+
+## 呈现给用户的字符串
+当要创建呈现给用户的字符串时，你需要考虑程序本地化的重要性。一般来说，你需要避免直接在代码中创建用户可见的字符串。与此相反，在你的源代码中，你需要把你创建的字符串当作键（keys）在本地化的、用户语言字典中找出所支持的、用户可见的字符串。典型地，你可以使用下面例子中[``` NSLocalizedString ```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_Functions/index.html#//apple_ref/c/macro/NSLocalizedString)和类似宏方法。
+```Objective-c
+NSString *greeting = NSLocalizedStringFromTable
+    (@"Hello", @"greeting to present in first launch panel", @"greetings");
+```
+想了解关于国际化你的应用的信息，参见[*Internationalization and Localization Guide*](https://developer.apple.com/library/ios/documentation/MacOSX/Conceptual/BPInternational/Introduction/Introduction.html#//apple_ref/doc/uid/10000171i)。*Localizing String Resources*描述了如何使用本地化字符串，以及如何重新排列可变参数。
+
+## 字符串的拼接和（子串）提取
+这里有多种拼接和提取字符串的方法。将两个字符串拼接到一起，最简单的一种方法是把一个按顺序添加到另一个的后面。[``` stringByAppendingString:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByAppendingString:)通过已给出的和它接收到参数返回一个字符串对象（string object）。
+```Objective-c
+NSString *beginning = @"beginning";
+NSString *alphaAndOmega = [beginning stringByAppendingString:@" and end"];
+// alphaAndOmega is @"beginning and end"
+```
