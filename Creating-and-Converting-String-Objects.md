@@ -6,6 +6,7 @@
 ```Objective-C
 NSString *temp = @"Contrafibularity";
 ```
-注意：如果经常使用这种方法创建字符串，你应该使用[UTF-8](https://en.wikipedia.org/wiki/UTF-8)字符。对于当地文本，你可以直接插入实际的Unicode数据到字符串中，如：```swift
+注意：如果经常使用这种方法创建字符串，你应该使用[UTF-8](https://en.wikipedia.org/wiki/UTF-8)字符。对于当地文本，你可以直接插入实际的Unicode数据到字符串中，如：
+```swift
  NSString *hello = @"こんにちは";
 ```
