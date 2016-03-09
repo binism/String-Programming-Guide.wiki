@@ -6,7 +6,12 @@
 ```Objective-C
 NSString *temp = @"Contrafibularity";
 ```
-注意：如果经常使用这种方法创建字符串，你应该使用[UTF-8](https://en.wikipedia.org/wiki/UTF-8)字符。对于当地文本，你可以直接插入实际的Unicode数据到字符串中，如：
-```swift
+注意：如果经常使用这种方法创建字符常量，你应该使用[UTF-8](https://en.wikipedia.org/wiki/UTF-8)字符。对于当地文本，你可以直接插入实际的Unicode数据到字符串中，如：
+```Objective-C
  NSString *hello = @"こんにちは";
+```
+也可以将非书写字元（控制字元,如：*\u*,*\U*）插入字符串。
+**Objective-C**的字符常量在编译时刻被创建并在程序执行过程中存活（不会被释放）。对相同内容的字符常量，编译器分配的内存地址是完全相同的，不会额外分配内存。你可以直接向一个字符常量和其他字符常量发送[message](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithObjects/WorkingwithObjects.html)，如：
+```Objective-C
+BOOL same = [@"comparison" isEqualToString:myString];
 ```
