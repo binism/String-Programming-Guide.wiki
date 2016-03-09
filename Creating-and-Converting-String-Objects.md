@@ -95,3 +95,25 @@ NSArray *split = [source componentsSeparatedByString:@"45"];
 // split contains { @"0123", @"6789" }
 ```
 如果你需要用模式匹配（pattern-matching）而不是下标方法来提取字符串，你需要利用**Scanner**——参见[Scanner](https://github.com/binism/String-Programming-Guide/wiki/Scanners)。
+
+## 获取 C 字符串（C string)
+从一个字符串对象（string object）获取一个C语言字符串（C string)，推荐使用```UTF8String```。它返回一个UTF8编码的```char *```型字符串。
+```Objective-c
+const char *cString = [@"Hello, world" UTF8String];
+```
+你接收到的C 字符串（C string）属于一个临时对象，临时对象的空间被收回后无效。若你需要得到一个非临时的C 字符串（C string），必须要创建一个buffer，然后将此方法返回的```const char *```字符串内容拷贝到buffer中。
+
+类似的方法允许你从Unicode编码或其他任意一种编码的字符中创建字符串对象（string object），或者在这些编码中提取数据。``` initWithData:encoding:```和```dataUsingEncoding```可以在以上编码字符和*NSData*对象中执行这些转换。
+
+## （字符串）转换总结
+这张表总结了几种最常见的字符串对象创建和转换的方法：
+
+| Source | Creation method | Extraction method |
+| ------- |:--------------:| -----------------:|
+| In code | @"..." compiler construct | **N/A** |
+| UTF8 encoding|[stringWithUTF8String:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithUTF8String:) | [UTF8String](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/UTF8String) |
+| Unicode encoding | [stringWithCharacters:length:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithCharacters:length:) | [getCharacters:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/getCharacters:)、[getCharacters:range:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/getCharacters:range:) |
+| Arbitrary encoding | [initWithData:encoding:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/initWithData:encoding:) | [dataUsingEncoding:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/dataUsingEncoding:) |
+| Existing strings |[stringByAppendingString:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByAppendingString:)、[stringByAppendingFormat:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByAppendingFormat:) | **N/A** |
+| Format string |[localizedStringWithFormat:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/localizedStringWithFormat:)、[initWithFormat:locale:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/initWithFormat:locale:) | **Use** *NSScanner*|
+| Localized strings |[NSLocalizedString](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_Functions/index.html#//apple_ref/c/macro/NSLocalizedString) and similar | **N/A** |
