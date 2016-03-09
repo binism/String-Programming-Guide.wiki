@@ -75,3 +75,23 @@ NSString *beginning = @"beginning";
 NSString *alphaAndOmega = [beginning stringByAppendingString:@" and end"];
 // alphaAndOmega is @"beginning and end"
 ```
+
+你也可通过一些利用[``` initWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/initWithFormat:)、[```stringWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithFormat:)、[```stringByAppendingFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByAppendingFormat:)方法的模板将几个字符串组合到一块。有关细节请见[Formatting String Objects](https://github.com/binism/String-Programming-Guide/wiki/Formatting-String-Objects)。
+
+通过[```substringToIndex:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/substringToIndex:)、[``` substringFromIndex:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/substringFromIndex:)、[```substringWithRange:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/substringWithRange:)等方法，指定合法的下标、利用字符串的开头与结尾，你可以提取特定的子串序列。利用[```componentsSeparatedByString:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/componentsSeparatedByString:)方法可将一个字符串从中间分裂成相应子串（取决于 separator string）。以上方法的使用都列举在下面例子中————注意：下标索引都是从*0*开始的：
+```Objective-c
+NSString *source = @"0123456789";
+NSString *firstFour = [source substringToIndex:4];
+// firstFour is @"0123"
+ 
+NSString *allButFirstThree = [source substringFromIndex:3];
+// allButFirstThree is @"3456789"
+ 
+NSRange twoToSixRange = NSMakeRange(2, 4);
+NSString *twoToSix = [source substringWithRange:twoToSixRange];
+// twoToSix is @"2345"
+ 
+NSArray *split = [source componentsSeparatedByString:@"45"];
+// split contains { @"0123", @"6789" }
+```
+如果你需要用模式匹配（pattern-matching）而不是下标方法来提取字符串，你需要利用**Scanner**——参见[Scanner](https://github.com/binism/String-Programming-Guide/wiki/Scanners)。
