@@ -15,3 +15,19 @@ NSString *hello = @"こんにちは";
 ```Objective-C
 BOOL same = [@"comparison" isEqualToString:myString];
 ```
+## 从**C string**数据中创建*NSString*
+你可以用[initWithCString:encoding:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/initWithCString:encoding:)来从*c string*创建一个*NSString*的对象。你必须正确地指明*c string*的编码方式。```initWithData:encoding:```允许你将一个*NSData*对象储存的字符数据转换为一个*NSString*对象。
+```Objective-C
+char *utf8String = /* Assume this exists. */ ;
+NSString *stringFromUTFString = [[NSString alloc] initWithUTF8String:utf8String];
+ 
+char *macOSRomanEncodedString = /* assume this exists */ ;
+NSString *stringFromMORString =
+            [[NSString alloc] initWithCString:macOSRomanEncodedString
+                              encoding:NSMacOSRomanStringEncoding];
+ 
+NSData *shiftJISData =  /* assume this exists */ ;
+NSString *stringFromShiftJISData =
+            [[NSString alloc] initWithData:shiftJISData
+                              encoding:NSShiftJISStringEncoding];
+```
