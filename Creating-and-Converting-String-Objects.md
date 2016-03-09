@@ -31,3 +31,24 @@ NSString *stringFromShiftJISData =
             [[NSString alloc] initWithData:shiftJISData
                               encoding:NSShiftJISStringEncoding];
 ```
+
+下面的例子是转换一个*NSString*对象，这个对象包含UTF-8和ASCII字符数据。
+```Objective-C
+unichar ellipsis = 0x2026;
+NSString *theString = [NSString stringWithFormat:@"To be continued%C", ellipsis];
+ 
+NSData *asciiData = [theString dataUsingEncoding:NSASCIIStringEncoding allowLossyConversion:YES];
+ 
+NSString *asciiString = [[NSString alloc] initWithData:asciiData encoding:NSASCIIStringEncoding];
+ 
+NSLog(@"Original: %@ (length %d)", theString, [theString length]);
+NSLog(@"Converted: %@ (length %d)", asciiString, [asciiString length]);
+ 
+// output:
+// Original: To be continued… (length 16)
+// Converted: To be continued... (length 18)
+```
+> 注意：*NSString*并非旨在作为字节任意序列的数据储存容器。要了解这个类型，参见[NSData](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSData_Class/index.html#//apple_ref/occ/cl/NSData)
+
+## 字符串变量
+为了创建一个字符串变量，通常可使用[```stringWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithFormat:)或者[```initWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/initWithFormat:)（对于本地字符，[``` localizedStringWithFormat:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/localizedStringWithFormat:)）等方法。
