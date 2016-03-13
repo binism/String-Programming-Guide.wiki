@@ -107,7 +107,7 @@ const char *cString = [@"Hello, world" UTF8String];
 
 ## （字符串）转换总结
 这张表总结了几种最常见的字符串对象创建和转换的方法：
-:+1: 
+
 | Source | Creation method | Extraction method |
 | ------- |:--------------| :-----------------|
 | In code | @"..." compiler construct | **N/A** |
