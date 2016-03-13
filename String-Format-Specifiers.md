@@ -27,4 +27,4 @@
 | ```%p``` | Void pointer (```void *```), printed in hexadecimal with the digits 0–9 and lowercase a–f, with a leading ```0x```. |
 | ```%a``` | 64-bit floating-point number (```double```), printed in scientific notation with a leading ```0x``` and one hexadecimal digit before the decimal point using a lowercase p to introduce the exponent. |
 | ```%A``` | 64-bit floating-point number (```double```), printed in scientific notation with a leading ```0X``` and one hexadecimal digit before the decimal point using a uppercase P to introduce the exponent. |
-| ````%F``` | 64-bit floating-point number (```double```), printed in decimal notation. |
+| ```%F``` | 64-bit floating-point number (```double```), printed in decimal notation. |
