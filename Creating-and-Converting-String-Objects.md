@@ -107,9 +107,9 @@ const char *cString = [@"Hello, world" UTF8String];
 
 ## （字符串）转换总结
 这张表总结了几种最常见的字符串对象创建和转换的方法：
-
+:+1: 
 | Source | Creation method | Extraction method |
-| ------- |:--------------:| -----------------:|
+| ------- |:--------------| :-----------------|
 | In code | @"..." compiler construct | **N/A** |
 | UTF8 encoding|[stringWithUTF8String:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithUTF8String:) | [UTF8String](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/UTF8String) |
 | Unicode encoding | [stringWithCharacters:length:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithCharacters:length:) | [getCharacters:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/getCharacters:)、[getCharacters:range:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/getCharacters:range:) |
