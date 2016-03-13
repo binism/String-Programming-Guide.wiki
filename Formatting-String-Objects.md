@@ -6,4 +6,4 @@
 
 在格式化字符中，一个‘%’代表着一个值的占位符，‘%’后的字母决定了这个值的（期望）类型和格式信息。如：“%d house”代表着将会有一个整形值来取代‘%d’。*NSString*支持**ANSI C**函数```printf()```的加上```%@```表示任何对应的对象的定义方式。如果这个对象回应了```descriptionWithLocale:```消息（message），*NSString*发送这样一条消息(message)去重新检索文本的表现形式。否则，它将发送```description```消息（message）。
 
-值的格式化，受用户当前使用环境（*NSDictionary*对象，数字、日期和其他值的指定格式）影响。
+值的格式化，受用户当前使用环境（*NSDictionary*对象，数字、日期和其他值的指定格式）影响。NSString uses only the locale’s definition for the decimal separator (given by the key named NSDecimalSeparator). If you use a method that doesn’t specify a locale, the string assumes the default locale.
