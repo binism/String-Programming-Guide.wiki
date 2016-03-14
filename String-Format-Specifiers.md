@@ -42,3 +42,31 @@
 | ```t``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```ptrdiff_t``` or the corresponding unsigned integer type argument. |
 | ```j``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```intmax_t``` or ```uintmax_t``` argument. |
 
+## 平台相关性
+OS X 使用了几种数据类型————```NSInteger```,```NSUInteger```，```CGFloat```及```CFIndex```——来提供32位和64位环境中代表值一致的方法。在32位环境中，```NSInteger```和```NSUInteger```分别被定义为```int```和```unsighed int```。在64位环境中，```NSInteger```和```NSUInteger```分别被定义为```long```和```unsighed long```。为了避免在不同平台上需要用不同的输出格式类型标识符，你可以使用**Table 3**里的标识符。注意：在某些状况下，你需要显示转换值的类型（cast the value）。
+
+**Table 3** 数据类型的格式化标识符
+
+| **Type** | **Format specifier** | **Considerations** |
+| :--------| :--------------------| :------------------|
+| ```NSInteger``` | ```%ld``` or ```%lx``` | Cast the value to ```long```. |
+| ```NSUInteger``` | ```%lu``` or```%lx``` | Cast the value to ```unsigned long```. |
+| ```CGFloat``` | ```%f```or```%g``` | ```%f``` works for floats and doubles when formatting; but note the technique described below for scanning. |
+| ```CFIdex``` | ```%ld```or```%lx``` | The same as ```NSInteger```. |
+| pointer | ```%p``` or ```%zx``` | ```%p``` adds ```0x``` to the beginning of the output. If you don't want that, use ```%zx``` and no typecast. |
+
+ 下面的例子例举了使用```%ld```来格式化一个```NSInteger```数据，并使用了cast。
+```Objective-c
+NSInteger i = 42;
+printf("%ld\n", (long)i);
+```
+
+除了**Table 3* 中提到的方法，你还会遇到额外的一种scan请求：你必须区分```float```和```double```类型。你应该使用```%f```代表float，```%lf```代表double。如果你需要使用```scanf```（或者其他的变体）来输入```CGFloat```，你可以先用```scanf```来输入一个double值，再把double拷贝到```CGFloat```中去。
+```Objective-c
+CGFloat imageWidth;
+double tmp;
+sscanf (str, "%lf", &tmp);
+imageWidth = tmp;
+```
+
+值得注意的是，无论在32位环境还是64位环境，```%lf```都不能正确地表示```CGFloat```类型，而```%ld```可以在以上两种环境中正确表示```long```类型。
