@@ -43,7 +43,7 @@
 | ```j``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```intmax_t``` or ```uintmax_t``` argument. |
 
 ## 平台相关性
-OS X 使用了几种数据类型————```NSInteger```,```NSUInteger```，```CGFloat```及```CFIndex```——来提供32位和64位环境中代表值一致的方法。在32位环境中，```NSInteger```和```NSUInteger```分别被定义为```int```和```unsighed int```。在64位环境中，```NSInteger```和```NSUInteger```分别被定义为```long```和```unsighed long```。为了避免在不同平台上需要用不同的输出格式类型标识符，你可以使用**Table 3**里的标识符。注意：在某些状况下，你需要显示转换值的类型（cast the value）。
+OS X 使用了几种数据类型————```NSInteger```,```NSUInteger```，```CGFloat```及```CFIndex```——来提供32位和64位环境中一致的类型表示方法。在32位环境中，```NSInteger```和```NSUInteger```分别被定义为```int```和```unsighed int```。在64位环境中，```NSInteger```和```NSUInteger```分别被定义为```long```和```unsighed long```。为了避免在不同平台上需要用不同的输出格式类型标识符，你可以使用**Table 3**里的标识符。注意：在某些状况下，你需要显示转换值的类型（cast the value）。
 
 **Table 3** 数据类型的格式化标识符
 
