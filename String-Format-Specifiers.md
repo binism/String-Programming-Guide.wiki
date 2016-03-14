@@ -28,3 +28,17 @@
 | ```%a``` | 64-bit floating-point number (```double```), printed in scientific notation with a leading ```0x``` and one hexadecimal digit before the decimal point using a lowercase p to introduce the exponent. |
 | ```%A``` | 64-bit floating-point number (```double```), printed in scientific notation with a leading ```0X``` and one hexadecimal digit before the decimal point using a uppercase P to introduce the exponent. |
 | ```%F``` | 64-bit floating-point number (```double```), printed in decimal notation. |
+
+**Table 2** *NSString*字符格式化方法和*CFSting*字符格式化函数所支持的长度修饰符
+
+| **Length moddifier** | **Description** |
+| :--------------------| :---------------|
+| ```h``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```short``` or ```unsigned short``` argument. |
+| ```hh``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```signed char``` or ```unsigned char``` argument. |
+| ```l``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```long``` or ```unsigned long``` argument. |
+| ```ll```,```q``` | Length modifiers specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```long long``` or ```unsigned long long``` argument. |
+| ```L``` | Length modifier specifying that a following ```a```, ```A```, ```e```, ```E```, ```f```, ```F```, ```g``, or ```G``` conversion specifier applies to a ````long double```` argument. |
+| ```z``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```size_t``` or the corresponding signed integer type argument. |
+| ```t``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```ptrdiff_t``` or the corresponding unsigned integer type argument. |
+| ```j``` | Length modifier specifying that a following ```d```, ```o```, ```u```, ```x```, or ```X``` conversion specifier applies to a ```intmax_t``` or ```uintmax_t``` argument. |
+
