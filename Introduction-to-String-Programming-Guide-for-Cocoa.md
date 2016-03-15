@@ -21,7 +21,7 @@ Cocoa字符串编程指南将介绍如何创建、搜索、拼接和绘制字符
 * [Words, Paragraphs, and Line Breaks](https://github.com/binism/String-Programming-Guide/wiki/Words,-Paragraphs,-and-Line-Breaks)
 介绍了单词、段落、行的定义方式。
 * [Characters and Grapheme Clusters](https://github.com/binism/String-Programming-Guide/wiki/Characters-and-Grapheme-Clusters)
-介绍了如何把字符串分解为用户实际使用的字符最小单元。
+介绍了如何把字符串分解为用户实际使用的字符。
 
 > 注：在多数情况下，*NSString*和Unicode string的最小字符单元不是固定的一个字节，而是多个定长或变长的字节。见：[Unicode](https://en.wikipedia.org/wiki/Unicode)
 
