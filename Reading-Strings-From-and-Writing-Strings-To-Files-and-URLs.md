@@ -6,7 +6,9 @@
 ```NSString```提供多种方法来从文件和URL中读取数据。一般来说，如果你知道文件的编码格式，读取它将会变得更容易。只有文本而不知道它的编码格式，读取将会十分困难。你应该尽量避免这种情况————所有文本读写操作应该指定编码格式（最好使用**UTF-8**或**UTF-16+BOM**）。
 
 ### 从已知编码格式的文件中读取数据
+
 从已知编码格式的文件和URL中读取，可以使用[```stringWithContentsOfFile:encoding:error:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfFile:encoding:error:)或[```stringWithContentsOfURL:encoding:error:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfURL:encoding:error:)或者相应的```init...```方法，就像下面的例子中使用的：
+
 ```Objective-c
 NSURL *URL = ...;
 NSError *error;
