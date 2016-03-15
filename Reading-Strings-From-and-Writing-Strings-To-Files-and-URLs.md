@@ -20,3 +20,32 @@ if (stringFromFileAtURL == nil) {
               URL, [error localizedFailureReason]);
     // implementation continues ...
 ```
+同样可以使用一个数据对象（data object）来对一个字符串初始化，就像下面例子中所做的。同样的，你需要指明正确的编码格式。
+```Objective-c
+NSURL *URL = ...;
+NSData *data = [NSData dataWithContentsOfURL:URL];
+ 
+// Assuming data is in UTF8.
+NSString *string = [NSString stringWithUTF8String:[data bytes]];
+ 
+// if data is in another encoding, for example ISO-8859-1
+NSString *string = [[NSString alloc]
+            initWithData:data encoding: NSISOLatin1StringEncoding];
+```
+
+### 从未知编码格式的文件中读取数据
+如果你发现自己并不知道文本的编码格式，对必然发生的错误，必须要有一种纠错的机制。例如，Apple的邮件（mail）和Safari浏览器都有（选择）编码格式的菜单和允许使用者以一种明确的编码格式重新打开文件的文本编辑器。
+
+如果必须要去猜文本的编码格式（实在没有明确信息来确定编码格式，只能靠猜）：
+1.试试[stringWithContentsOfFile:usedEncoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfFile:usedEncoding:error:)或[initWithContentsOfFile:usedEncoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/initWithContentsOfFile:usedEncoding:error:)  （或者与URL—based等价的方法）。
+
+2.如果1失败了，试着用指定UTF-8格式去读取源文件。
+
+3.如果2失败了，尝试一种适当的、已有的编码方式。
+> 这里“适当的”要根据具体情况而定：可能是默认的C语言字符编码，也可能是ISO或者windows Latin 1等等，取决于你的源文件的来源。
+
+4.最后，你可以试试Application Kit中的```NSAttributedString```加载方法（例如：```initWithURL:options:documentAttributes:error:```）；
+这些方法尝试去加载文本文件，并返回相应的文件编码格式信息。它们可以或多或少地被使用在任意格式的文档中。如果你的应用对文本（格式）没有特殊的指定（格式），它们是值得考虑的。这些方法或许不适合于被当作基础层次的（Foundation-level)工具和那些不是自然语言的文本。
+
+## 向文件和URL中写入数据
+相比于“文件和URLs的读取”，写入操作显得十分简单直接————```NSString```提供了两种简便的方法，[ writeToFile:atomically:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/writeToFile:atomically:encoding:error:)和[writeToURL:atomically:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/writeToURL:atomically:encoding:error:)。
