@@ -48,4 +48,23 @@ NSString *string = [[NSString alloc]
 这些方法尝试去加载文本文件，并返回相应的文件编码格式信息。它们可以或多或少地被使用在任意格式的文档中。如果你的应用对文本（格式）没有特殊的指定（格式），它们是值得考虑的。这些方法或许不适合于被当作基础层次的（Foundation-level)工具和那些不是自然语言的文本。
 
 ## 向文件和URL中写入数据
-相比于“文件和URLs的读取”，写入操作显得十分简单直接————```NSString```提供了两种简便的方法，[ writeToFile:atomically:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/writeToFile:atomically:encoding:error:)和[writeToURL:atomically:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/writeToURL:atomically:encoding:error:)。
+相比于“文件和URLs的读取”，写入操作显得十分简单直接————```NSString```提供了两种简便的方法，[ writeToFile:atomically:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/writeToFile:atomically:encoding:error:)和[writeToURL:atomically:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/writeToURL:atomically:encoding:error:)。你必须指定文件的编码格式，并且选择是否atomically去写源文件。若不选择atomically写源文件，字符串会直接写入你提供的路径源文件中。若选择atomically写，字符串先被写入一个临时的中间文件，然后这个中间文件被放在源文件路径并被重命名为源文件。这个选项保证了，对已存在的文件不会发生写文件死锁问题。如果要对一个URL写操作同时目标是不可atomically写入的（accessed atomically），atomically选项会被忽略。
+```Objective-c
+NSURL *URL = ...;
+NSString *string = ...;
+NSError *error;
+BOOL ok = [string writeToURL:URL atomically:YES
+                  encoding:NSUnicodeStringEncoding error:&error];
+if (!ok) {
+    // an error occurred
+    NSLog(@"Error writing file at %@\n%@",
+              path, [error localizedFailureReaso
+```
+
+## 总结
+这张表总结了在文件和URL中对字符串对象读写的几种常见方法：
+| **Source** | **Creation method** | **Extraction method** |
+| :----------| :-------------------| :---------------------|
+| URL contents | [stringWithContentsOfURL:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfURL:encoding:error:) [stringWithContentsOfURL:usedEncoding:error:
+](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfURL:usedEncoding:error:) | [writeToURL:atomically:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/writeToURL:atomically:encoding:error:) |
+| File contents | [stringWithContentsOfFile:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfFile:encoding:error:) [stringWithContentsOfFile:usedEncoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfFile:usedEncoding:error:) | [writeToFile:atomically:encoding:error:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/writeToFile:atomically:encoding:error:) |
