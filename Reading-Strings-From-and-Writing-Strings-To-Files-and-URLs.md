@@ -7,8 +7,7 @@
 
 ### 从已知编码格式的文件中读取数据
 从已知编码格式的文件和URL中读取，可以使用[```stringWithContentsOfFile:encoding:error:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfFile:encoding:error:)或[```stringWithContentsOfURL:encoding:error:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/clm/NSString/stringWithContentsOfURL:encoding:error:)或者相应的```init...```方法，就像下面的例子中使用的：
-
-```Objective-c
+```swift
 NSURL *URL = ...;
 NSError *error;
 NSString *stringFromFileAtURL = [[NSString alloc]
