@@ -36,3 +36,22 @@ predicate的更多信息，参见[*Predicate Programming Guide*](https://develop
 > 重要提示：对用户可见的排序列表，你应该使用本地化的比较，你应该使用```localizedCompare:```和```localizedCaseInsensitiveCompare:```而不是```compare:```和```caseInsensitiveCompare:```。
 
 如果您想要比较的字符串，命令他们以Finder中的排序方式来展示（If you want to compare strings to order them in the same way as they’re presented in Finder,），你应该使用[compare:options:range:locale:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/compare:options:range:locale:)加上使用者的（编码）环境和以下选项：[NSCaseInsensitiveSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/doc/c_ref/NSCaseInsensitiveSearch)、[NSNumericSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/doc/c_ref/NSNumericSearch)、[NSWidthInsensitiveSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/doc/c_ref/NSWidthInsensitiveSearch)、[NSForcedOrderingSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/doc/c_ref/NSForcedOrderingSearch)。例如：[Sorting strings like Finder](Sorting strings like Finder)。
+
+### 搜索和比较选项
+有几种（字符串）搜索和比较方法含有一个“options”参数。这是一个对（搜索、比较）操作添加进一步的约束的位掩码（bit mask）。可以通过组合以下的选项来创建掩码（mask）。（一些选项对于某些方法不适用(not all options are available for every method)）：
+
+| **Search opion** | **Effect** |
+| :----------------| :----------|
+| [NSCaseInsensitiveSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/c/econst/NSCaseInsensitiveSearch) | Ignores case distinctions among characters |
+| [NSLiteralSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/c/econst/NSLiteralSearch) | Performs a byte-for-byte comparison. Differing literal sequences (such as composed character sequences) that would otherwise be considered equivalent are considered not to match. Using this option can speed some operations dramatically. |
+| [NSBackwardsSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/c/econst/NSBackwardsSearch) | Performs searching from the end of the range toward the beginning. |
+| [NSAnchoredSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/c/econst/NSAnchoredSearch) | Performs searching only on characters at the beginning or, if ```NSBackwardsSearch``` is also specified, the end of the range. No match at the beginning or end means nothing is found, even if a matching sequence of characters occurs elsewhere in the string. |
+| [NSNumericSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/c/econst/NSNumericSearch) | When used with the ```compare:options: methods```, groups of numbers are treated as a numeric value for the purpose of comparison. For example, Filename9.txt < Filename20.txt < Filename100.txt. |
+
+若[NSLiteralSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/doc/c_ref/NSLiteralSearch)被指定，搜索和比较将会按照当前的（设置）来执行。
+
+
+ ## 例子
+
+### 区分大小写的前缀和后缀搜索
+
