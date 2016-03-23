@@ -19,7 +19,7 @@ Cocoa字符串编程指南将介绍如何创建、搜索、拼接和绘制字符
 介绍了如何从文件和URL（统一资源定位器）中读取字符串、将字符串写入文件和URL（统一资源定位器）中。
 * [Searching, Comparing, and Sorting Strings](https://github.com/binism/String-Programming-Guide/wiki/Searching,-Comparing,-and-Sorting-Strings)介绍了在字符串中查找字符和子串和比较两个字符串的方法。
 * [Words, Paragraphs, and Line Breaks](https://github.com/binism/String-Programming-Guide/wiki/Words,-Paragraphs,-and-Line-Breaks)
-介绍了单词、段落、行的定义方式。
+介绍了单词分隔符、段落分隔符、行分隔符定义方式。
 * [Characters and Grapheme Clusters](https://github.com/binism/String-Programming-Guide/wiki/Characters-and-Grapheme-Clusters)
 介绍了如何把字符串分解为用户实际使用的字符。
 
@@ -44,5 +44,4 @@ Cocoa字符串编程指南将介绍如何创建、搜索、拼接和绘制字符
 提供了本地化项目工程中字符串的相关信息，包括字符串格式化的参数信息。
 * [String Programming Guide for Core Foundation](https://developer.apple.com/library/ios/documentation/CoreFoundation/Conceptual/CFStrings/introCFStrings.html#//apple_ref/doc/uid/10000131i)
 在Core Foundation框架中讨论了不透明的类型*CFSring*与*NSString*类的无缝对接。
-
 
