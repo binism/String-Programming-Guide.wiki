@@ -21,7 +21,7 @@ NSArray *arr = [myString componentsSeparatedByString:@"\n"];
 ```
 但这种方法忽视了在一个字符串中，段落、行分隔符有着多种不同的表现形式————```\r```，```\n\r```，或者Unicode分隔符。
 
-取而代之的方法是使用[```enumerateSubstringsInRange:options:usingBlock:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/enumerateSubstringsInRange:options:usingBlock:)和[```enumerateLinesUsingBlock:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/enumerateLinesUsingBlock:)————它们能考虑到各种可能的行分隔符，就像下面例子中列出的。
+取而代之的方法是使用 [```enumerateSubstringsInRange:options:usingBlock:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/enumerateSubstringsInRange:options:usingBlock:)和[```enumerateLinesUsingBlock:```](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/enumerateLinesUsingBlock:)————它们能考虑到各种可能的行分隔符，就像下面例子中列出的。
 ```Objective-c
 NSString *string = /* assume this exists */;
 NSRange range = NSMakeRange(0, string.length);
