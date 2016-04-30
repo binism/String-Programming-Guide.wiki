@@ -18,6 +18,7 @@ NSRange letterRange = [myString rangeOfCharacterFromSet:characterSet];
 空格等。这些“标准”的字符集是始终不变的，即时通过给```NSCharaterSet```发送消息的方式来创建。更多关于标准字符集的信息，请参见[Standard Character Sets and Unicode Definitions](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CharacterSets.html#//apple_ref/doc/uid/20000153-74241)。
 
 使用Unicode码位定义传统的字符集，使用和下面相似的代码片段（它将创建一个字符集，包括换和行分隔符）：
+
 ```Objective-c
 UniChar chars[] = {0x000C, 0x2028};
 NSString *string = [[NSString alloc] initWithCharacters:chars
