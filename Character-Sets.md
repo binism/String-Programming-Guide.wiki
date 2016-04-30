@@ -14,6 +14,7 @@ NSRange letterRange = [myString rangeOfCharacterFromSet:characterSet];
 在这段代码执行后，```letterRange.location```等于第一次以大写形式出现的字母“N”在“NSString”中的下标。如果字符串的第一个字母为大写字母“S“，```letterRange.location```的值为0。
 
 ## 创建字符集
+
 ```NSCharacter```定义的类方法返回常用的字符集，如字母（大写或小写）、十进制数、
 空格等。这些“标准”的字符集是始终不变的，即时通过给```NSCharaterSet```发送消息的方式来创建。更多关于标准字符集的信息，请参见[Standard Character Sets and Unicode Definitions](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CharacterSets.html#//apple_ref/doc/uid/20000153-74241)。
 
