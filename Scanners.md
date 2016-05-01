@@ -14,3 +14,6 @@ while ([theScanner isAtEnd] == NO) {
 }
 ```
 你可以使用[setCaseSensitive:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSScanner_Class/index.html#//apple_ref/occ/instm/NSScanner/setCaseSensitive:)方法来配置scanner使它考虑或忽视大小写。
+
+## 使用一个scanner ##
+Scanner操作在扫描的位置开始，并将Scanner的位置向前移动至扫描器刚刚扫描过的字符表示（如果有的话）的最后一个字符。例如，在对字符串``` “137 small cases of bananas”```进行整形数（integer）扫描后，scanner的位置将会是3，指出了数字后的位置。通常你需要向前移动扫描位置来跳过你不感兴趣的字符。你可以利用[setScanLocation:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSScanner_Class/index.html#//apple_ref/occ/instm/NSScanner/setScanLocation:)更改隐式的扫描位置以便向前跳过一定数目的字符（你同样可以在一次（扫描）错误之后利用这个方法再一次地字符串的一部分）。但是，通常情况下，你只想跳过一个特定字符集的字符，或者扫描过（past）一个特定的字符串，再或者扫描到（up）一个特定的字符串。
