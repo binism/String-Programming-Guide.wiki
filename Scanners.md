@@ -88,4 +88,5 @@ while ([theScanner isAtEnd] == NO)
 }
 ```
 
-## 
+## 本地化
+Scanner以本地语言环境的一些扫描操作为基础，这些扫描操作指定了一种语言，和他们的值的转换。```NSScanner```只使用本地语言环境对对于小数点分隔符定义（名```NSDecimalSeparator```的关键字）。你可以使用[localizedScannerWithString:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSScanner_Class/index.html#//apple_ref/occ/clm/NSScanner/localizedScannerWithString:)来创建用户语言环境的Scanner，或者，使用[setLocale:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSScanner_Class/index.html#//apple_ref/occ/instm/NSScanner/setLocale:)明确的指出使用的语言环境。如果您使用不指定区域的方法，扫描仪采用缺省的语言环境值。
