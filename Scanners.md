@@ -36,3 +36,56 @@ NSInteger anInteger;
 NSString *container;
 [aScanner scanUpToString:separatorString intoString:&container];
 ```
+要注意，搜索（分离）的字符串（```separatorString```）是“``` of```”。scanner默认忽略空格符，所以数字后面的空格字符被忽略了。然而，一旦scanner开始积累字符，所有的字符被添加到输出字符串直到达到搜索字符串为止。因此，如果搜索字符串是“```of```”（前面没有空格），容器的第一个值为“small case ”（包含后面的空格）。如果搜索字符串是“``` of```”（前面有空格），容器的第一个值为“small case”（不包含后面的空格）。
+
+在搜索到给定字符串后，扫描位置是给定字符串的开始位置。如果你要扫描过去那个字符串，你必须因此首对先扫描到的字符串进行扫描。下面的代码段演示了如何跳过前面的例子中搜索的字符串，并确定容器中的类型。注意使用[substringFromIndex:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/substringFromIndex:)以便有效地扫描到字符串的末尾。
+```objective-c
+[aScanner scanString:separatorString intoString:NULL];
+NSString *product;
+product = [[aScanner string] substringFromIndex:[aScanner scanLocation]];
+// could also use:
+// product = [bananas substringFromIndex:[aScanner scanLocation]];
+```
+
+## 例子
+假设你有一些字符串包含以下几行：
+```
+Product: Acme Potato Peeler; Cost: 0.98 73
+Product: Chef Pierre Pasta Fork; Cost: 0.75 19
+Product: Chef Pierre Colander; Cost: 1.27 2
+```
+下面的示例使用可选的扫描操作提取产品名称和费用（为简单起见，成本为float类型），跳过预期的子串“产品”和“成本”，以及分号。请注意，由于scanner默认跳过空白和换行符，循环确实没有特殊处理它们（特别是没有必要做额外的空格处理用以检索最后整数）。
+```objective-c
+NSString *string = @"Product: Acme Potato Peeler; Cost: 0.98 73\n\
+Product: Chef Pierre Pasta Fork; Cost: 0.75 19\n\
+Product: Chef Pierre Colander; Cost: 1.27 2\n";
+ 
+NSCharacterSet *semicolonSet;
+NSScanner *theScanner;
+ 
+NSString *PRODUCT = @"Product:";
+NSString *COST = @"Cost:";
+ 
+NSString *productName;
+float productCost;
+NSInteger productSold;
+ 
+semicolonSet = [NSCharacterSet characterSetWithCharactersInString:@";"];
+theScanner = [NSScanner scannerWithString:string];
+ 
+while ([theScanner isAtEnd] == NO)
+{
+    if ([theScanner scanString:PRODUCT intoString:NULL] &&
+        [theScanner scanUpToCharactersFromSet:semicolonSet
+            intoString:&productName] &&
+        [theScanner scanString:@";" intoString:NULL] &&
+        [theScanner scanString:COST intoString:NULL] &&
+        [theScanner scanFloat:&productCost] &&
+        [theScanner scanInteger:&productSold])
+    {
+        NSLog(@"Sales of %@: $%1.2f", productName, productCost * productSold);
+    }
+}
+```
+
+## 
