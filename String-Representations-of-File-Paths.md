@@ -1,1 +1,9 @@
-# String Representations of File Paths
+# String Representations of File Paths #
+# 文件路径的字符串表示 #
+对象```NSString```提供了一套丰富的用于把文件系统路径当作字符串操作的的方法。您可以提取路径的目录，文件名 ​​和扩展名，展开“~”表达式（~/表示当前用户的主目录）（如：“~me”）。或创建一个针对用户的主目录，并清理包含符号链接的路径，多余的斜杠“/”，并引用路径“.”（表示当前目录）和“..”（表示父目录）。
+
+> 注意：尽可能使用[NSURL](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSURL_Class/index.html#//apple_ref/occ/cl/NSURL)的实例来代表（文件）路径————相比处理字符串代表的（文件）路径，操作系统处理URL会更高效。
+
+## 表示一个（文件）路径
+对象```NSString```代表路径一般以“/”作为路径分隔符（path separator），以“.”作为扩展分隔符（extension separator）。```NSString```接受字符串作为路径参数，并将这些一般的路径表示转换为合适的、系统特定的表示形式。在有一个隐含的根目录的操作系统，绝对路径开始于一个路径分隔符（path separator）或者一个“~”表达式（“~/....”或者“~user/....”）。在必须指定设备时，你可以自己指定，引入一个系统的依赖，或允许字符串对象添加默认设备。
+
