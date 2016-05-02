@@ -7,3 +7,25 @@
 ## 表示一个（文件）路径
 对象```NSString```代表路径一般以“/”作为路径分隔符（path separator），以“.”作为扩展分隔符（extension separator）。```NSString```接受字符串作为路径参数，并将这些一般的路径表示转换为合适的、系统特定的表示形式。在有一个隐含的根目录的操作系统，绝对路径开始于一个路径分隔符（path separator）或者一个“~”表达式（“~/....”或者“~user/....”）。在必须指定设备时，你可以自己指定，引入一个系统的依赖，或允许字符串对象添加默认设备。
 
+你可以使用[stringByStandardizingPath](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByStandardizingPath)来创建一个（文件）路径的标准表示，这将执行多项任务，包括：
+* 扩展一个初始的“~”表达式
+* 去除空组件（empty components）的使用，把当前文件路径(“//” and “/./”)以单一路径分隔符表示。
+* 在绝对路径中，把父目录的引用（“..”）替换为真正父目录的路径。
+例如：
+```Objective-c
+NSString *path = @"/usr/bin/./grep";
+NSString *standardizedPath = [path stringByStandardizingPath];
+// standardizedPath: /usr/bin/grep
+ 
+path = @"~me";
+standardizedPath = [path stringByStandardizingPath];
+// standardizedPath (assuming conventional naming scheme): /Users/Me
+ 
+path = @"/usr/include/objc/..";
+standardizedPath = [path stringByStandardizingPath];
+// standardizedPath: /usr/include
+ 
+path = @"/private/usr/include";
+standardizedPath = [path stringByStandardizingPath];
+// standardizedPath: /usr/include
+```
