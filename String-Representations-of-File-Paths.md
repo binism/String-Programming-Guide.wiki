@@ -70,3 +70,35 @@ if ([paths count] > 0) {
 | [pathExtension](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/pathExtension) | The path extension, if any, of the string as interpreted as a path. (read-only) |
 | [stringByDeletingPathExtension](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByDeletingPathExtension) | A new string made by deleting the extension (if any, and only the last) from the receiver. (read-only) |
 | [stringByDeletingLastPathComponent](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByDeletingLastPathComponent) | A new string made by deleting the last path component from the receiver, along with any final path separator. (read-only) |
+
+这些方法及相关方法在[*NSString Class Reference*](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/doc/uid/TP40003744)中有详细的描述，你可以提取路径的目录，文件名和扩展名，就像下面例子中所做的：
+```Objective-c
+NSString *documentPath = @"~me/Public/Demo/readme.txt";
+ 
+NSString *documentDirectory = [documentPath stringByDeletingLastPathComponent];
+// documentDirectory = @"~me/Public/Demo"
+ 
+NSString *documentFilename = [documentPath lastPathComponent];
+// documentFilename = @"readme.txt"
+ 
+NSString *documentExtension = [documentPath pathExtension];
+// documentExtension = @"txt"
+```
+
+## 文件名补全 ##
+你可以使用[completePathIntoString:caseSensitive:matchesIntoArray:filterTypes:](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/completePathIntoString:caseSensitive:matchesIntoArray:filterTypes:)来找到可能的文件名拓展。例如，给定一个含有以下文件的文件目录“~/Demo”：
+```
+ReadMe.txt readme.html readme.rtf recondite.txt test.txt
+```
+可以使用下面例子来找出路径```~/Demo/r ```的含有拓展名“.txt”和“.rtf”的所有补全：
+```Objective-c
+NSArray *filterTypes = @[@"txt", @"rtf"];
+ 
+unsigned textMatches = [partialPath completePathIntoString:&outputName
+    caseSensitive:NO
+    matchesIntoArray:&outputArray
+    filterTypes:filterTypes];
+// allMatches = 2
+// longestCompletion = @"~/Demo/re"
+// outputArray = (@"~/Demo/readme.rtf", @"~/Demo/recondite.txt")
+```
