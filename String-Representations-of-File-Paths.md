@@ -4,7 +4,7 @@
 
 > 注意：尽可能使用[NSURL](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSURL_Class/index.html#//apple_ref/occ/cl/NSURL)的实例来代表（文件）路径————相比处理字符串代表的（文件）路径，操作系统处理URL会更高效。
 
-## 表示一个（文件）路径
+## 表示一个（文件）路径 ## 
 对象```NSString```代表路径一般以“/”作为路径分隔符（path separator），以“.”作为扩展分隔符（extension separator）。```NSString```接受字符串作为路径参数，并将这些一般的路径表示转换为合适的、系统特定的表示形式。在有一个隐含的根目录的操作系统，绝对路径开始于一个路径分隔符（path separator）或者一个“~”表达式（“~/....”或者“~user/....”）。在必须指定设备时，你可以自己指定，引入一个系统的依赖，或允许字符串对象添加默认设备。
 
 你可以使用[stringByStandardizingPath](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByStandardizingPath)来创建一个（文件）路径的标准表示，这将执行多项任务，包括：
@@ -28,4 +28,36 @@ standardizedPath = [path stringByStandardizingPath];
 path = @"/private/usr/include";
 standardizedPath = [path stringByStandardizingPath];
 // standardizedPath: /usr/include
+```
+
+## 用户目录 ##
+下面的例子展示了如何使用```NSString```的实用路径工具和其它的Cocoa函数来获取用户主目录：
+```Objective-c
+// Assuming that users’ home directories are stored in /Users
+ 
+NSString *meHome = [@"~me" stringByExpandingTildeInPath];
+// meHome = @"/Users/me"
+ 
+NSString *mePublic = [@"~me/Public" stringByExpandingTildeInPath];
+// mePublic = @"/Users/me/Public"
+```
+
+
+你可以发现当前用户和给定用户的主目录[NSHomeDirectory](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_Functions/index.html#//apple_ref/c/func/NSHomeDirectory)和[NSHomeDirectoryForUser](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_Functions/index.html#//apple_ref/c/func/NSHomeDirectoryForUser)分别为：
+```Objective-c
+NSString *currentUserHomeDirectory = NSHomeDirectory();
+NSString *meHomeDirectory = NSHomeDirectoryForUser(@"me");
+```
+需要注意的是，你通常应该使用函数[NSSearchPathForDirectoriesInDomains](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Miscellaneous/Foundation_Functions/index.html#//apple_ref/c/func/NSSearchPathForDirectoriesInDomains)为当前用户定位标准主目录。例如：你不应该使用
+```Objective-c
+NSString *documentsDirectory =
+                [NSHomeDirectory() stringByAppendingPathComponent:@"Documents"];
+```
+而应该使用
+```Objective-c
+NSString *documentsDirectory;
+NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+if ([paths count] > 0) {
+    documentsDirectory = [paths objectAtIndex:0];
+}
 ```
