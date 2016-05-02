@@ -61,3 +61,10 @@ if ([paths count] > 0) {
     documentsDirectory = [paths objectAtIndex:0];
 }
 ```
+
+## 路径组件
+对象```NSString```提供了一套丰富的用于把文件系统路径当作字符串操作的的方法，例如：
+|:------------|:-----------|
+|[pathExtension](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/pathExtension)|The path extension, if any, of the string as interpreted as a path. (read-only)|
+|[stringByDeletingPathExtension](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByDeletingPathExtension)|A new string made by deleting the extension (if any, and only the last) from the receiver. (read-only)|
+|[stringByDeletingLastPathComponent](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/occ/instm/NSString/stringByDeletingLastPathComponent)|A new string made by deleting the last path component from the receiver, along with any final path separator. (read-only)|
