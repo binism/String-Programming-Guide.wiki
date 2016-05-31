@@ -7,9 +7,9 @@ A number with a "+" sign represents a longer discussion of a topic.
 ## A ##
 ```alloc``` method [1](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CharacterSets.html#//apple_ref/doc/uid/20000146-DontLinkElementID_16)
 archiving
- 	character set objects [1](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CharacterSets.html#//apple_ref/doc/uid/20000146-DontLinkElementID_22)
+ 	* character set objects [1](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CharacterSets.html#//apple_ref/doc/uid/20000146-DontLinkElementID_22)
 ASCII character encoding
- 	converting string object contents [1](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CreatingStrings.html#//apple_ref/doc/uid/20000148-DontLinkElementID_37)
+ 	* converting string object contents [1](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CreatingStrings.html#//apple_ref/doc/uid/20000148-DontLinkElementID_37)
 ```availableStringEncodings``` method [1](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CreatingStrings.html#//apple_ref/doc/uid/20000148-DontLinkElementID_41)
 
 ## C ##
