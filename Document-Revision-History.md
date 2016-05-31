@@ -22,8 +22,7 @@
 | null | 将“Creating a Character Set” 添加到 [Character Sets](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CharacterSets.html#//apple_ref/doc/uid/20000146-BAJBJHCG)文章中。 |
 | 2006-01-10 | 更改了“String”的标题以符合参考一致性准则。 |
 | 2004-06-28 | 添加了[Formatting String Objects](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/FormatStrings.html#//apple_ref/doc/uid/20000943-CJBEAEHH) 文章.  在introduction添加了*Data Formatting and the Core Foundation Strings*话题. |
-| 2004-02-06 | 在“Creating a Character Set”文章中
-添加了有关自定义的Unicode字符集的信息检索和缺少代码段.在[Drawing Strings](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/DrawingStrings.html#//apple_ref/doc/uid/20000151-BBCHAGDG)新增信息和交叉引用。 重写introduction并添加了一个索引。 |
+| 2004-02-06 | 在“Creating a Character Set”文章中添加了有关自定义的Unicode字符集的信息检索和缺少代码段.在[Drawing Strings](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/DrawingStrings.html#//apple_ref/doc/uid/20000151-BBCHAGDG)新增信息和交叉引用。 重写introduction并添加了一个索引。 |
 | 2003-09-09 | 添加了 [NSNumericSearch](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/index.html#//apple_ref/doc/c_ref/NSNumericSearch) 的描述到 [Searching, Comparing, and Sorting Strings](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/SearchingStrings.html#//apple_ref/doc/uid/20000149-CJBBGBAI)中。 |
 | 2003-03-17 | 在[Scanners](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/Scanners.html#//apple_ref/doc/uid/20000147-BCIEFGHC)文章中，恢复了缺少的示例代码 |
 | 2003-01-17 | 更新了 [Creating and Converting String Objects](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CreatingStrings.html#//apple_ref/doc/uid/20000148-CJBCJHHI) 
