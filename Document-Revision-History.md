@@ -19,7 +19,7 @@
 | 2006-10-03 | 添加链接路径操作方法。 |
 | 2006-06-28 | 更正拼写错误。 |
 | 2006-05-23 | 添加了新文章"Reading Strings From and Writing Strings To Files and URLs"； 大幅度更新"Creating and Converting Strings." |
-| | 将“Creating a Character Set” 添加到 [Character Sets](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CharacterSets.html#//apple_ref/doc/uid/20000146-BAJBJHCG)文章中。 |
+| null | 将“Creating a Character Set” 添加到 [Character Sets](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/CharacterSets.html#//apple_ref/doc/uid/20000146-BAJBJHCG)文章中。 |
 | 2006-01-10 | 更改了“String”的标题以符合参考一致性准则。 |
 | 2004-06-28 | 添加了[Formatting String Objects](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/Articles/FormatStrings.html#//apple_ref/doc/uid/20000943-CJBEAEHH) 文章.  在introduction添加了*Data Formatting and the Core Foundation Strings*话题. |
 | 2004-02-06 | 在“Creating a Character Set”文章中
