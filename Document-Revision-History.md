@@ -1,5 +1,6 @@
 # Document Revision History
 参见[文档修订历史记录](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/Strings/RevisionHistory.html#//apple_ref/doc/uid/20001632-CJBGIAGF)
+
 | **Date** | **Notes** |
 | :--------| :---------|
 | 2014-02-11 | Added information about word boundary delineation and changed section title to "Words, Paragraphs, and Line Breaks." |
